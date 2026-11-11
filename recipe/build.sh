@@ -2,12 +2,14 @@
 
 set -e
 
-mkdir -p build2
-cd build2
+# v0.1.0 declares cmake_minimum_required(VERSION 3.3), which CMake 4 rejects without a policy minimum
+cmake -GNinja \
+  ${CMAKE_ARGS} \
+  -DBUILD_SHARED_LIBS=ON \
+  -DBUILD_TESTING=OFF \
+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+  -S . \
+  -B build_dir
 
-cmake -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX:PATH=$PREFIX \
-  -DCMAKE_PREFIX_PATH:PATH=$PREFIX -DCMAKE_BUILD_TYPE:STRING=Release \
-  -DCMAKE_INSTALL_LIBDIR=lib ..
-
-cmake --build . --config Release -- -j$CPU_COUNT
-cmake --build . --config Release --target install
+cmake --build build_dir --config Release -- -j$CPU_COUNT
+cmake --build build_dir --config Release --target install
