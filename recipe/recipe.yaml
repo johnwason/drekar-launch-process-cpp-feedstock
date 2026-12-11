@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: drekar-launch-process-cpp
-  version: "0.1.0"
+  version: "0.1.2"
 
 package:
   name: ${{ name }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://github.com/johnwason/drekar-launch-process-cpp/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 1edb66380ddc911d1fa217a317422f42b659e04120ac178ec9dbb3476719ecc6
+  sha256: 597dbb5a5a7662d31cbe97763462583a06cd338c93c1280950bfd3ea3758431c
 
 build:
-  number: 1
+  number: 0
 
 requirements:
   build:
